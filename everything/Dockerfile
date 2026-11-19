@@ -40,3 +40,7 @@ RUN brew install git rustup go node \
 # Install latest stable Rust toolchain (includes cargo)
 RUN rustup set profile minimal \
     && rustup default stable
+
+# Install Claude Code (native installer, goes to ~/.local/bin)
+ENV PATH=/home/${USERNAME}/.local/bin:$PATH
+RUN curl -fsSL https://claude.ai/install.sh | bash
